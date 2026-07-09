@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import API_URL from '../config';
 import { Upload, FileText, AlertTriangle, ArrowLeft, Loader } from 'lucide-react';
 
 export default function UploadPage({ token, onNavigate }) {
@@ -69,7 +70,7 @@ export default function UploadPage({ token, onNavigate }) {
     formData.append('resume', file);
 
     try {
-      const response = await fetch('http://localhost:5000/api/resumes/upload', {
+      const response = await fetch(`${API_URL}/api/resumes/upload`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`

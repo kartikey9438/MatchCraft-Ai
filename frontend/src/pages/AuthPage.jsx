@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Lock, ShieldCheck, AlertCircle } from 'lucide-react';
+import API_URL from '../config';
 
 export default function AuthPage({ initialMode = 'login', onAuthSuccess, onNavigate }) {
   const [mode, setMode] = useState(initialMode); // 'login' | 'register'
@@ -17,7 +18,7 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess, onNavig
     const payload = { email, password };
 
     try {
-      const response = await fetch(`http://localhost:5000/api${endpoint}`, {
+      const response = await fetch(`${API_URL}/api${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

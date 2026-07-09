@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import API_URL from '../config';
 import { FileText, Calendar, Compass, ArrowRight, Plus, Sparkles, Loader } from 'lucide-react';
 
 export default function Dashboard({ token, onNavigate }) {
@@ -9,7 +10,7 @@ export default function Dashboard({ token, onNavigate }) {
   useEffect(() => {
     const fetchHistory = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/resumes/history', {
+        const response = await fetch(`${API_URL}/api/resumes/history`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }

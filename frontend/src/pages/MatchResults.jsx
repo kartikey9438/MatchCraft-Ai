@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Sparkles, MapPin, DollarSign, Briefcase, ChevronDown, ChevronUp, CheckCircle2, XCircle, FileText, Info } from 'lucide-react';
+import API_URL from '../config';
 
 export default function MatchResults({ token, resumeId, filename, initialMatches, onNavigate }) {
   const [matches, setMatches] = useState(initialMatches || []);
@@ -12,7 +13,7 @@ export default function MatchResults({ token, resumeId, filename, initialMatches
 
     const fetchMatches = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/resumes/match/${resumeId}`, {
+        const response = await fetch(`${API_URL}/api/resumes/match/${resumeId}`, {
           headers: {
             'Authorization': `Bearer ${token}`
           }
